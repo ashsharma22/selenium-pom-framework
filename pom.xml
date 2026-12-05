@@ -96,6 +96,13 @@
             <groupId>com.aventstack</groupId>
             <artifactId>extentreports</artifactId>
             <version>${extentreports.version}</version>
+            <exclusions>
+                <!-- Extent 5.1.2 leaks Lombok 1.18.26 (compile scope); it crashes javac on Java 25 -->
+                <exclusion>
+                    <groupId>org.projectlombok</groupId>
+                    <artifactId>lombok</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <!-- ===== Logging: Log4j2 + bridge for libraries that log via SLF4J (e.g. HikariCP) ===== -->
