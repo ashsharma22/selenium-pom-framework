@@ -33,3 +33,6 @@ downloads/
 *.key
 *.pem
 *.jks
+
+# ---------- Local machine settings ----------
+.mvn/maven.config
