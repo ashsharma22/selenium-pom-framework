@@ -1,0 +1,12 @@
+{
+  "defaults": {
+    "products": ["Sauce Labs Backpack"],
+    "customer": { "firstName": "Asha", "lastName": "Rao", "postalCode": "560001" },
+    "expectedMessage": "Thank you for your order!"
+  },
+  "combinations": [
+    { "id": "TC_CHK_01", "description": "One product – happy path", "tags": ["smoke"] },
+    { "id": "TC_CHK_02", "description": "Two products",
+      "products": ["Sauce Labs Backpack", "Sauce Labs Bike Light"] }
+  ]
+}

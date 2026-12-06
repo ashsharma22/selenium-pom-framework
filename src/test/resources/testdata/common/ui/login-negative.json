@@ -1,0 +1,13 @@
+{
+  "defaults": { "username": "standard_user", "password": "<valid>" },
+  "combinations": [
+    { "id": "TC_LOGIN_01", "description": "Empty username", "username": "",
+      "expectedError": "Epic sadface: Username is required" },
+    { "id": "TC_LOGIN_02", "description": "Empty password", "password": "",
+      "expectedError": "Epic sadface: Password is required" },
+    { "id": "TC_LOGIN_03", "description": "Wrong password", "password": "wrong_pass",
+      "expectedError": "Epic sadface: Username and password do not match any user in this service" },
+    { "id": "TC_LOGIN_04", "description": "Locked-out user", "username": "locked_out_user",
+      "expectedError": "Epic sadface: Sorry, this user has been locked out." }
+  ]
+}
