@@ -1,0 +1,4 @@
+[
+  { "username": "standard_user", "type": "valid" },
+  { "username": "locked_out_user", "type": "locked" }
+]

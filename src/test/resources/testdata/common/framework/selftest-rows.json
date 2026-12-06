@@ -1,0 +1,14 @@
+{
+  "defaults": {
+    "customer": { "firstName": "Asha", "lastName": "Rao", "postalCode": "560001" },
+    "expected": { "status": "SUCCESS", "message": "Thank you for your order!" }
+  },
+  "combinations": [
+    { "id": "TC_SELF_01", "description": "Happy path", "tags": ["smoke"] },
+    { "id": "TC_SELF_02", "description": "Empty first name",
+      "customer": { "firstName": "" },
+      "expected": { "status": "ERROR", "message": "Error: First Name is required" } },
+    { "id": "TC_SELF_03", "description": "Parked row", "enabled": false,
+      "customer": { "postalCode": "" } }
+  ]
+}
