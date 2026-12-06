@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  File 26. framework.xml – the framework's own self-tests (group "framework"), run after framework changes.
+  Serial: some self-tests start their own threads or check one shared resource.
+  Needs: MySQL, internet, FW_SECRET_KEY. Live Jira tests skip unless -Djira.enabled=true.
+  Run: .\mvnw.cmd clean test -Dsuite=framework
+-->
+<suite name="Framework self-tests" parallel="none" verbose="1">
+
+    <test name="Framework">
+        <groups>
+            <run>
+                <include name="framework"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.automation.framework.*"/>
+        </packages>
+    </test>
+
+</suite>

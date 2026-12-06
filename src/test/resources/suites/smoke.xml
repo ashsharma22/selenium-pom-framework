@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  File 26. smoke.xml – critical paths; gates every PR and push to main (smoke.yml).
+  Listeners are NOT listed here: they load from META-INF/services (File 24). Listing them again runs them twice.
+  Run: .\mvnw.cmd clean test        (suite=smoke is the pom default)
+-->
+<suite name="Smoke" parallel="methods" thread-count="3" data-provider-thread-count="2" verbose="1">
+
+    <test name="Smoke - UI, API, DB">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <exclude name="flaky"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.automation.framework.ui"/>
+            <package name="com.automation.framework.api"/>
+            <package name="com.automation.framework.db"/>
+        </packages>
+    </test>
+
+</suite>
