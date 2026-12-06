@@ -38,7 +38,7 @@ import java.util.Optional;
  *
  * Trick to remember : "Label it, search it, comment or create – one open bug per test."
  */
-public final class JiraClient {
+public final class JiraClient implements BugTracker {
 
     private static final Logger LOG = LogManager.getLogger(JiraClient.class);
 
