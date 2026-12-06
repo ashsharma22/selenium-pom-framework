@@ -1,5 +1,7 @@
 package com.automation.framework.config;
 
+import com.automation.framework.security.CryptoUtil;
+import org.testng.SkipException;
 import org.testng.annotations.Test;
 
 import static org.testng.Assert.assertEquals;
@@ -39,5 +41,15 @@ public class ConfigReaderTest {
             expectedExceptionsMessageRegExp = "Missing config key 'no.such.key'.*")
     public void verifyMissingRequiredKeyFailsFast() {
         ConfigReader.get("no.such.key");
+    }
+
+    @Test(groups = "framework")
+    public void verifySecretsAreEncryptedAndDecrypt() {
+        if (System.getenv(CryptoUtil.KEY_ENV_VARIABLE) == null) {
+            throw new SkipException(CryptoUtil.KEY_ENV_VARIABLE + " is not set – skipping the secret check");
+        }
+        assertTrue(ConfigReader.get("db.password").startsWith("ENC("), "db.password must be stored encrypted");
+        String plain = ConfigReader.getSecret("db.password");          // never print it
+        assertTrue(!plain.isBlank() && !plain.startsWith("ENC("), "db.password should decrypt to plain text");
     }
 }

@@ -1,5 +1,7 @@
 package com.automation.framework.config;
 
+import com.automation.framework.security.CryptoUtil;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -14,6 +16,7 @@ import java.util.Properties;
  * Purpose  : load common.properties, then <env>.properties on top, and hand out typed values.
  * Order    : -Dkey on the command line  →  <env>.properties  →  common.properties
  * Used by  : DriverFactory, BasePage (timeouts), ApiClient, DbConnectionManager, JiraClient, BaseTest
+ * Secrets  : getSecret() decrypts ENC(...) values with FW_SECRET_KEY (File 9). Never log the result.
  *
  * Logic:
  *   1. Work out the environment once (Environment.current()).
@@ -56,6 +59,15 @@ public final class ConfigReader {
     public static String get(String key, String defaultValue) {
         String value = lookup(key);
         return (value == null || value.isBlank()) ? defaultValue : value;
+    }
+
+    /** Secret value: must be stored as ENC(...); decrypted with FW_SECRET_KEY. Never log the result. */
+    public static String getSecret(String key) {
+        String value = get(key);
+        if (!CryptoUtil.isEncrypted(value)) {
+            throw new IllegalStateException("Secret '" + key + "' must be stored as ENC(...). Run EncryptTool.");
+        }
+        return CryptoUtil.decrypt(value, CryptoUtil.keyFromEnvironment());   // 🔓 plain text in memory only
     }
 
     public static int getInt(String key) {
