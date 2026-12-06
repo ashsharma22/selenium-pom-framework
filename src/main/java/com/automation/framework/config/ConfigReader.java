@@ -67,7 +67,11 @@ public final class ConfigReader {
         if (!CryptoUtil.isEncrypted(value)) {
             throw new IllegalStateException("Secret '" + key + "' must be stored as ENC(...). Run EncryptTool.");
         }
-        return CryptoUtil.decrypt(value, CryptoUtil.keyFromEnvironment());   // 🔓 plain text in memory only
+        try {
+            return CryptoUtil.decrypt(value, CryptoUtil.keyFromEnvironment());   // 🔓 plain text in memory only
+        } catch (IllegalStateException e) {
+            throw new IllegalStateException("Secret '" + key + "': " + e.getMessage(), e);   // 🔎 name the key
+        }
     }
 
     public static int getInt(String key) {
