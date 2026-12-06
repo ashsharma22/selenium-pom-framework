@@ -7,6 +7,9 @@ import io.restassured.response.Response;
 import org.testng.SkipException;
 import org.testng.annotations.Test;
 
+import com.automation.framework.api.models.Booking;
+import com.automation.framework.api.models.BookingDates;
+
 import java.util.List;
 import java.util.Map;
 
@@ -78,10 +81,4 @@ public class ApiClientTest {
         assertNotNull(token, "No token – check api.username / api.password (Restful-Booker answers 200 + 'Bad credentials')");
         return token;
     }
-
-    // ---- test-only request models (real ones come with BookingApi in File 20a) ----
-    record BookingDates(String checkin, String checkout) { }
-
-    record Booking(String firstname, String lastname, int totalprice, boolean depositpaid,
-                   BookingDates bookingdates, String additionalneeds) { }
 }
